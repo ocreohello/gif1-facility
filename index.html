@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>고일페 V.1 부대시설·벽체·초대권 신청 참가자 화면 기획서</title>
+<style>
+@font-face{font-family:'NanumSquare Neo';font-weight:400;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-bRg.woff) format('woff')}
+@font-face{font-family:'NanumSquare Neo';font-weight:700;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-cBd.woff) format('woff')}
+@font-face{font-family:'NanumSquare Neo';font-weight:800;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-dEb.woff) format('woff')}
+@font-face{font-family:'NanumSquare Neo';font-weight:900;font-display:swap;src:url(https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareNeo/NanumSquareNeoTTF-eHv.woff) format('woff')}
+:root{
+  /* OCREO 서비스 디자인 시스템 (Figma OCREO 디자인 Foundation) */
+  --e1:#000000; --e2:#4D4D4D; --e3:#666666; --e4:#999999; --e5:#F0F0F0; --e6:#F7F7F7;
+  --primary:#308CF7; --primary-l:rgba(48,140,247,.07); --alert:#FF003D;
+  --input:#F5F5F5; --line:rgba(0,0,0,.10); --r:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'NanumSquare Neo',-apple-system,'Apple SD Gothic Neo',sans-serif;color:var(--e1);background:var(--e6);font-size:14px;line-height:20px;word-break:keep-all}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ── 문서 ── */
+.dhero{background:#fff;border-bottom:1px solid var(--line);padding:40px 0 32px}
+.dhero .eb{font-size:12px;font-weight:700;color:var(--primary)}
+.dhero h1{font-size:26px;line-height:36px;font-weight:800;margin:8px 0 12px}
+.dhero .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--e3)}
+.dhero .meta b{color:var(--e1)}
+.dnav{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.dnav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.dnav a{flex:none;padding:12px;font-size:13px;font-weight:700;color:var(--e3);text-decoration:none;border-bottom:2px solid transparent}
+.dnav a:hover{color:var(--e1);border-bottom-color:var(--e1)}
+section.doc{padding:44px 0 8px}
+section.doc>.wrap>h2{font-size:22px;line-height:30px;font-weight:800;margin-bottom:6px}
+.lead{color:var(--e3);margin-bottom:18px}
+h3.sub{font-size:16px;line-height:22px;font-weight:800;margin:26px 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grp{font-weight:800;margin-bottom:6px}
+ul.dash{list-style:none}
+ul.dash>li{position:relative;padding-left:14px;margin:4px 0}
+ul.dash>li::before{content:'-';position:absolute;left:0;color:var(--e4)}
+ol.num{padding-left:20px}
+ol.num>li{margin:4px 0}
+.k{display:inline-block;font-size:11px;font-weight:800;color:var(--primary);border:1px solid var(--primary);border-radius:4px;padding:0 6px;margin-right:6px;line-height:18px}
+.k.g{color:var(--e3);border-color:var(--e4)}
+table.t{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+table.t th{background:var(--e6);color:var(--e2);font-weight:800;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--e5);vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+.tbox{border:1px solid var(--line);border-radius:8px;overflow:auto;background:#fff}
+.callout{background:var(--primary-l);border-left:3px solid var(--primary);border-radius:var(--r);padding:12px 14px;font-size:13px;color:var(--e2);margin:12px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.flow .st{flex:1 1 160px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.flow .st b{display:block;font-size:13px}
+.flow .st span{font-size:12px;color:var(--e3)}
+.flow .ar{align-self:center;color:var(--e4);font-weight:800}
+.copy{font-size:13px;color:var(--e1);background:var(--e6);border-radius:var(--r);padding:2px 6px}
+footer{padding:40px 0 60px;color:var(--e4);font-size:12px}
+
+/* ── 목업 컨트롤 ── */
+.tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.tools .lbl{font-size:12px;font-weight:800;color:var(--e3)}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px}
+.seg button{padding:6px 12px;border-radius:4px;font-size:12px;font-weight:700;color:var(--e3)}
+.seg button.on{background:var(--e1);color:#fff}
+
+/* ── 서비스 화면 프레임 ── */
+.frame{background:var(--e6);border:1px solid #D9D9D9;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.frame .bar{display:flex;align-items:center;gap:6px;background:#EDEDED;padding:8px 12px}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#D0D0D0}
+.frame .bar span{margin-left:10px;flex:1;background:#fff;border-radius:4px;font-size:11px;color:var(--e4);padding:3px 10px}
+.frame nav{background:#fff;border-bottom:1px solid var(--line);height:60px;display:flex;align-items:center;padding:0 32px;position:relative}
+.frame .nav-inner{width:100%;display:flex;align-items:center;position:relative;height:60px}
+.frame .logo-link{display:flex;align-items:center;position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.frame .logo-svg{height:18px;width:auto}
+.frame .nav-links{display:flex;gap:30px;list-style:none;position:absolute;left:110px;top:50%;transform:translateY(-50%)}
+.frame .nav-links a{font-size:14px;color:var(--e3);text-decoration:none;display:flex;align-items:center;gap:2px;white-space:nowrap}
+.frame .nav-links a .arrow{width:12px;height:12px;opacity:.6}
+.frame .nav-right{display:flex;align-items:center;gap:16px;position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.frame .avatar{width:36px;height:36px;background:#F0F0F0;border-radius:50%;overflow:hidden}
+.frame .avatar img{width:100%;height:100%}
+.frame .globe-btn{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.frame .globe-btn svg{width:24px;height:24px}
+.screen{min-height:720px}
+.pbanner{background:#fff;border-bottom:1px solid var(--line);padding:24px 32px}
+.pbanner h2{font-size:22px;line-height:30px;font-weight:800}
+.mp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:28px 32px 60px;align-items:start}
+.sidenav{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sidenav button{display:block;width:100%;text-align:left;padding:14px 20px;color:var(--e3);border-left:3px solid transparent}
+.sidenav button.on{color:var(--e1);font-weight:800;border-left-color:var(--primary);background:#FAFBFE}
+.sh{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sh::before{content:'';width:4px;height:16px;background:var(--primary);border-radius:2px}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px}
+.fairrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--e5)}
+.fairrow .nm{font-size:16px;line-height:22px;font-weight:800}
+.fairrow .dt{font-size:12px;color:var(--e4);margin-top:2px}
+.lab{display:inline-block;font-size:12px;font-weight:700;line-height:18px;padding:1px 8px;border-radius:4px;white-space:nowrap}
+.lab.b{color:var(--primary);background:var(--primary-l)}
+.lab.k{color:#fff;background:var(--e1);border:0;margin:0}
+.lab.g{color:var(--e3);background:var(--e5)}
+.lab.w{color:var(--alert);background:rgba(255,0,61,.06)}
+.addarea{padding:18px 20px}
+.addhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.addhead b{font-size:15px}
+.addhead .per{font-size:12px;color:var(--e3)}
+.sub-item{border:1px solid var(--e5);border-radius:var(--r);padding:14px 16px;margin-bottom:8px}
+.sub-item .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.sub-item .no{font-size:12px;color:var(--e4)}
+.sub-item .lines{margin:8px 0 0;font-size:13px;color:var(--e2)}
+.sub-item .lines div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.sub-item .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:var(--r);font-weight:800;white-space:nowrap}
+.btn-k{background:var(--e1);color:#fff}
+.btn-k:hover{background:#333}
+.btn-k:disabled{background:#CCCCCC;cursor:not-allowed}
+.btn-l{background:var(--e6);color:var(--e1)}
+.btn-o{border:1px solid var(--line);background:#fff;color:var(--e1)}
+.btn-s{height:32px;padding:0 12px;font-size:13px;font-weight:700}
+.btn-w{width:100%}
+.note{font-size:12px;color:var(--e4);line-height:18px}
+.empty{padding:28px;text-align:center;color:var(--e4);font-size:13px}
+
+/* 신청 화면 */
+.fp{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;padding:28px 32px 60px;align-items:start}
+.fhero{background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px 32px;margin-bottom:16px}
+.fhero h3{font-size:22px;line-height:30px;font-weight:800;margin-bottom:6px}
+.fhero p{font-size:13px;color:var(--e2);line-height:20px}
+.notice{background:var(--primary-l);border-left:3px solid var(--primary);border-radius:var(--r);padding:12px 16px;margin-top:14px;font-size:13px;color:var(--primary);line-height:20px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:26px 28px;margin-bottom:16px}
+.stitle{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.snum{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--primary);color:#fff;font-size:11px;font-weight:800}
+.stitle .opt{margin-left:auto;font-size:12px;font-weight:400;color:var(--e4)}
+.ro{background:var(--input);border-radius:var(--r);padding:14px;color:var(--e2);display:flex;align-items:center;gap:8px}
+.ro em{font-style:normal;margin-left:auto;font-size:10px;background:#E8ECF8;color:var(--e2);padding:2px 6px;border-radius:4px}
+.flabel{display:block;font-size:14px;font-weight:800;margin-bottom:10px}
+.flabel .req{color:var(--alert);margin-left:2px}
+.fld{margin-bottom:18px}
+.fld:last-child{margin-bottom:0}
+.inp{width:100%;border:0;border-radius:var(--r);background:var(--input);padding:14px;outline:none}
+.inp:focus{box-shadow:0 0 0 2px var(--primary);background:#FAFAFA}
+.inp::placeholder{color:var(--e4)}
+textarea.inp{resize:vertical;min-height:90px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.basebox{background:var(--e6);border-radius:var(--r);padding:12px 14px;font-size:13px;color:var(--e2);margin-bottom:14px}
+.basebox b{color:var(--e1)}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) auto 110px;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--e5)}
+.irow:last-child{border-bottom:0}
+.irow .nm{font-weight:800}
+.irow .pr{font-size:12px;color:var(--e3);margin-top:2px}
+.irow .lim{font-size:12px;color:var(--e4);margin-top:2px}
+.irow .sum{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.irow.off{opacity:.45}
+.stp{display:inline-flex;align-items:center;border-radius:var(--r);background:var(--input);overflow:hidden}
+.stp button{width:36px;height:36px;font-size:16px;font-weight:800}
+.stp button:disabled{color:#CCCCCC;cursor:not-allowed}
+.stp span{min-width:36px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.sec-toggle{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:800;padding:4px 0}
+.chk{width:18px;height:18px;border-radius:4px;border:1.5px solid #CCCCCC;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#fff}
+.chk.on{background:var(--e1);border-color:var(--e1)}
+.chk.on::after{content:'';width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.booth{display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:16px 0 8px}
+.wall{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px dashed #CCCCCC;border-radius:var(--r);background:#fff;font-size:12px;font-weight:800;color:var(--e3);cursor:pointer;text-align:center}
+.wall.back{width:180px;height:130px}
+.wall.wing{width:110px;height:110px}
+.wall.on{border-style:solid;border-color:var(--primary);background:var(--primary-l);color:var(--primary)}
+.wall.none{border-color:var(--e5);color:#CCCCCC;cursor:not-allowed;background:repeating-linear-gradient(45deg,#fff,#fff 6px,var(--e6) 6px,var(--e6) 12px)}
+.wall small{font-weight:400;font-size:11px}
+.floor{width:max-content;margin:0 auto;font-size:11px;color:var(--e4)}
+.tkrow{display:grid;grid-template-columns:minmax(0,1fr) auto 110px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--e5)}
+.tkrow:last-child{border-bottom:0}
+.agree{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:13px}
+.terms{background:var(--e6);border-radius:var(--r);padding:12px 14px;font-size:12px;color:var(--e2);line-height:18px;margin-bottom:12px}
+.err{color:var(--alert);font-size:12px;margin-top:6px;display:none}
+.err.show{display:block}
+.summary{position:sticky;top:16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:22px}
+.summary h4{font-size:16px;font-weight:800;margin-bottom:12px}
+.srow{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;color:var(--e2)}
+.srow b{color:var(--e1);font-variant-numeric:tabular-nums}
+.sdiv{border-top:1px solid var(--e5);margin:10px 0}
+.stotal{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 14px}
+.stotal span{font-weight:800}
+.stotal b{font-size:22px;line-height:30px;font-weight:900;color:var(--primary)}
+.paybox{background:var(--e6);border-radius:var(--r);padding:12px;font-size:12px;color:var(--e2);margin-bottom:14px;line-height:18px}
+
+/* 완료 화면 */
+.done{max-width:560px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:36px 32px;text-align:center}
+.done .ic{width:48px;height:48px;border-radius:50%;background:var(--primary-l);color:var(--primary);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:22px;font-weight:900}
+.done h3{font-size:22px;line-height:30px;font-weight:800;margin-bottom:6px}
+.done p{color:var(--e2);font-size:13px}
+.va{text-align:left;background:var(--e6);border-radius:var(--r);padding:16px 18px;margin:20px 0 14px}
+.va div{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:13px}
+.va div span{color:var(--e3)}
+.va div b{text-align:right}
+.va .big{font-size:18px;color:var(--primary)}
+
+/* 모달 */
+.mbg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-start;justify-content:center;padding:48px 16px;z-index:100;overflow:auto}
+.mbg.show{display:flex}
+.modal{background:#fff;border-radius:8px;width:100%;max-width:480px;padding:26px 24px 22px}
+.modal h4{font-size:18px;line-height:24px;font-weight:800;margin-bottom:4px}
+.modal .ms{font-size:13px;color:var(--e3);margin-bottom:16px}
+.mfoot{display:flex;gap:8px;margin-top:18px}
+.mfoot .btn{flex:1}
+.radio{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;cursor:pointer;margin-bottom:8px;font-size:13px}
+.radio .dot{width:18px;height:18px;border-radius:50%;border:1.5px solid #CCCCCC;flex:none;display:flex;align-items:center;justify-content:center}
+.radio.on{border-color:var(--primary);background:var(--primary-l)}
+.radio.on .dot{border-color:var(--primary)}
+.radio.on .dot::after{content:'';width:9px;height:9px;border-radius:50%;background:var(--primary)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--e1);color:#fff;padding:10px 18px;border-radius:var(--r);font-size:13px;font-weight:700;opacity:0;transition:.2s;z-index:200;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:1000px){
+  .fp{grid-template-columns:1fr;padding:20px 16px 100px}
+  .summary{position:static}
+  .mp{grid-template-columns:1fr;padding:20px 16px 60px}
+  .frame .nav-links{display:none}
+  .frame nav{padding:0 16px}
+  .pbanner{padding:20px 16px}
+}
+@media (max-width:640px){
+  .g2,.fgrid{grid-template-columns:1fr}
+  .irow,.tkrow{grid-template-columns:1fr auto}
+  .irow .sum,.tkrow .sum{grid-column:1/-1;text-align:left;font-size:12px;color:var(--e3)}
+  .wall.back{width:130px}.wall.wing{width:80px}
+  .fcard{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+
+<header class="dhero"><div class="wrap">
+  <div class="eb">OCREO 참가자 화면 기획서 · OCH-1597</div>
+  <h1>고양일러스트레이션페어 V.1<br>부대시설·벽체·초대권 신청 참가자 화면</h1>
+  <div class="meta">
+    <span>적용 페어 <b>고일페 V.1 · 2027.03.12(금)~03.14(일) · 킨텍스</b></span>
+    <span>문서 버전 <b>v0.1 초안</b></span>
+    <span>작성일 <b>2026.12.26</b></span>
+    <span>작성 <b>지니</b></span>
+    <span>대상 <b>soo · 데이먼 · Colin</b></span>
+    <span>짝 문서 <b>고일페V1_부대시설추가결제_어드민기획서.html (v0.3)</b></span>
+  </div>
+</div></header>
+
+<nav class="dnav"><div class="wrap">
+  <a href="#u1">1. 개요</a><a href="#u2">2. 화면 흐름</a><a href="#u-mock">3. 화면 목업</a><a href="#u4">4. 화면 요건</a><a href="#u5">5. 화면 문구</a><a href="#u6">6. 예외와 검증</a><a href="#u7">7. 미결 사항</a>
+</div></nav>
+
+<!-- ═════════ 1. 개요 ═════════ -->
+<section class="doc" id="u1"><div class="wrap">
+  <h2>1. 개요</h2>
+  <p class="lead">참가 확정자가 마이페이지에서 부대시설 추가, 기본 제공 취소, 벽체 요청과 페인트, 초대권 추가를 한 번에 신청하고 가상계좌로 결제하는 화면.</p>
+  <div class="g2">
+    <div class="card">
+      <div class="grp">1.1 대상과 진입</div>
+      <ul class="dash">
+        <li>대상은 고일페 V.1 참가 확정 상태 참가자임. (어드민 미결 Q8)</li>
+        <li>진입은 마이페이지 신청 내역의 고일페 V.1 카드 아래 추가 신청 영역 한 곳임.</li>
+        <li>페어 상세 페이지, 메인 배너에서 바로 들어오는 경로는 만들지 않음.</li>
+        <li>어드민 페어 상세 부대시설 탭의 설정값(기간, 품목, 단가, 1인 최대, 안내 문구)을 그대로 불러와 보여줌.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="grp">1.2 기존 구글폼과 달라지는 점</div>
+      <ul class="dash">
+        <li>신청서 4개(부대시설 추가, 부대시설 취소, 부스벽체 특이사항, 초대권 추가 구매)를 한 화면으로 합침.</li>
+        <li>성함, 작가명, 부스번호, 이메일을 다시 적지 않음. 신청 정보에서 자동으로 채움.</li>
+        <li>사무국 계좌 입금과 입금 캡처 첨부가 없어지고, 제출하면 내 전용 가상계좌가 나옴.</li>
+        <li>페인트는 칠할 면을 그림에서 고르면 금액이 자동으로 계산됨.</li>
+        <li>취소와 환불 계좌 입력도 마이페이지에서 함.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout">어드민 기획서 v0.2 검토 중 결정: 페인트 칠할 면 선택은 참가자 신청 화면 요건으로 둠. 어드민에는 단가와 부스 타입별 칸 수 설정만 남김. (2026.12.26)</div>
+</div></section>
+
+<!-- ═════════ 2. 화면 흐름 ═════════ -->
+<section class="doc" id="u2"><div class="wrap">
+  <h2>2. 화면 흐름</h2>
+  <div class="flow">
+    <div class="st"><b>A. 마이페이지 신청 내역</b><span>고일페 V.1 카드 아래 추가 신청 영역, 신청 버튼과 내 신청 목록</span></div><div class="ar">›</div>
+    <div class="st"><b>B. 신청 화면</b><span>부대시설, 기본 제공 취소, 벽체, 초대권을 고르고 오른쪽 요약에서 합계 확인</span></div><div class="ar">›</div>
+    <div class="st"><b>C. 가상계좌 발급</b><span>제출 1번에 가상계좌 1개, 입금 기한 72시간</span></div><div class="ar">›</div>
+    <div class="st"><b>A. 신청 내역으로 복귀</b><span>입금하면 자동으로 입금 완료로 바뀜</span></div>
+  </div>
+  <div class="flow" style="margin-top:8px">
+    <div class="st"><b>D-1. 입금 전 취소</b><span>그 제출 전체를 취소, 환불 없음</span></div><div class="ar">›</div>
+    <div class="st"><b>D-2. 입금 후 일부 취소</b><span>품목·수량을 고르고 환불 계좌 입력</span></div><div class="ar">›</div>
+    <div class="st"><b>환불 예정일 표시</b><span>매달 둘째·넷째 주 목요일 중 가장 가까운 날</span></div>
+  </div>
+</div></section>
+
+<!-- ═════════ 3. 화면 목업 ═════════ -->
+<section class="doc" id="u-mock"><div class="wrap">
+  <h2>3. 화면 목업</h2>
+  <p class="lead">PC 기준 화면이고 버튼을 눌러 흐름을 따라갈 수 있음. 이름, 계좌번호는 모두 예시 값임.</p>
+  <div class="tools">
+    <span class="lbl">화면</span>
+    <div class="seg" id="scrSeg">
+      <button class="on" onclick="show('mypage')">A. 신청 내역</button>
+      <button onclick="show('form')">B. 신청 화면</button>
+      <button onclick="show('va')">C. 가상계좌 발급</button>
+    </div>
+    <span class="lbl">신청 기간</span>
+    <div class="seg" id="perSeg">
+      <button onclick="setPer('before')">시작 전</button>
+      <button class="on" onclick="setPer('open')">기간 안</button>
+      <button onclick="setPer('closed')">종료 후</button>
+    </div>
+    <span class="lbl">참가자</span>
+    <div class="seg" id="curSeg">
+      <button class="on" onclick="setCur(false)">국내</button>
+      <button onclick="setCur(true)">해외</button>
+    </div>
+  </div>
+
+  <div class="frame">
+    <div class="bar"><i></i><i></i><i></i><span id="url">ocreo.kr/mypage/history</span></div>
+    <nav>
+  <div class="nav-inner">
+    <a href="#" class="logo-link">
+      <svg width="80" height="18" viewBox="0 0 80 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M71.307 17.3913C69.6466 17.3913 68.1749 17.0441 66.8919 16.3498C65.624 15.6404 64.6277 14.6743 63.9032 13.4517C63.1787 12.2139 62.8164 10.8026 62.8164 9.21771C62.8164 7.61771 63.1787 6.20639 63.9032 4.98375C64.6277 3.74601 65.624 2.77997 66.8919 2.08564C68.1598 1.3762 69.6164 1.02148 71.2617 1.02148C72.9221 1.02148 74.3862 1.3762 75.6541 2.08564C76.9221 2.77997 77.9183 3.74601 78.6428 4.98375C79.3674 6.20639 79.7296 7.61771 79.7296 9.21771C79.7296 10.8026 79.3674 12.2139 78.6428 13.4517C77.9334 14.6743 76.9447 15.6404 75.6768 16.3498C74.4089 17.0441 72.9523 17.3913 71.307 17.3913ZM71.307 13.5422C72.1221 13.5422 72.839 13.3611 73.4579 12.9988C74.0768 12.6215 74.5598 12.1083 74.907 11.4592C75.2541 10.8102 75.4277 10.063 75.4277 9.21771C75.4277 8.37243 75.2466 7.62526 74.8843 6.9762C74.5372 6.31205 74.0466 5.79884 73.4126 5.43658C72.7938 5.05922 72.0768 4.87054 71.2617 4.87054C70.4617 4.87054 69.7447 5.05922 69.1107 5.43658C68.4919 5.79884 68.0013 6.31205 67.639 6.9762C67.2919 7.62526 67.1183 8.37243 67.1183 9.21771C67.1183 10.063 67.2994 10.8102 67.6617 11.4592C68.024 12.1083 68.5145 12.6215 69.1334 12.9988C69.7674 13.3611 70.4919 13.5422 71.307 13.5422Z" fill="black"/><path d="M50.3418 1.27148V17.1205H61.1192V13.2715H54.5305V11.0526V7.31677V5.12054H60.9607V1.27148H50.3418Z" fill="black"/><path d="M35.3301 17.1205V1.27148H41.8961C43.0886 1.27148 44.1452 1.50545 45.0659 1.97337C45.9867 2.4262 46.7037 3.06016 47.2169 3.87526C47.7452 4.67526 48.0093 5.60356 48.0093 6.66016C48.0093 7.71677 47.7452 8.66016 47.2169 9.49035C46.7037 10.3054 45.9867 10.947 45.0659 11.4149C44.1452 11.8677 43.0886 12.0941 41.8961 12.0941H39.5188V17.1205H35.3301ZM43.8433 17.1205L40.3112 10.8941L43.4584 8.53941L48.6433 17.1205H43.8433ZM39.5188 8.24507H41.6697C42.0471 8.24507 42.3791 8.17715 42.6659 8.0413C42.9527 7.90545 43.1791 7.71677 43.3452 7.47526C43.5112 7.23375 43.5942 6.96205 43.5942 6.66016C43.5942 6.20733 43.4131 5.83752 43.0508 5.55073C42.7037 5.24884 42.2433 5.0979 41.6697 5.0979H39.5188V8.24507Z" fill="black"/><path d="M26.1486 17.3925C24.5637 17.3925 23.16 17.0453 21.9373 16.3509C20.7298 15.6415 19.7788 14.6755 19.0845 13.4528C18.3901 12.2151 18.043 10.7962 18.043 9.19623C18.043 7.59623 18.3901 6.18491 19.0845 4.96226C19.7788 3.72453 20.7298 2.75849 21.9373 2.06415C23.16 1.35472 24.5637 1 26.1486 1C27.3713 1 28.4732 1.21132 29.4543 1.63396C30.4354 2.0566 31.2807 2.64528 31.9901 3.4C32.6996 4.15472 33.243 5.03019 33.6203 6.02641L29.6354 7.29434C29.4241 6.79623 29.1524 6.36604 28.8203 6.00377C28.4883 5.62641 28.0958 5.33962 27.643 5.1434C27.2052 4.94717 26.7071 4.84906 26.1486 4.84906C25.409 4.84906 24.7524 5.03774 24.1788 5.41509C23.6052 5.77736 23.1524 6.28302 22.8203 6.93208C22.5033 7.58113 22.3449 8.33585 22.3449 9.19623C22.3449 10.0415 22.5109 10.7962 22.843 11.4604C23.175 12.1094 23.6279 12.6226 24.2015 13C24.7901 13.3623 25.4618 13.5434 26.2166 13.5434C26.8052 13.5434 27.3109 13.4453 27.7335 13.2491C28.1713 13.0377 28.5411 12.7509 28.843 12.3887C29.16 12.0113 29.4317 11.5736 29.6581 11.0755L33.643 12.3434C33.2807 13.3396 32.7449 14.2226 32.0354 14.9925C31.326 15.7472 30.4732 16.3358 29.4769 16.7585C28.4807 17.1811 27.3713 17.3925 26.1486 17.3925Z" fill="black"/><path d="M8.49057 17.3913C6.83019 17.3913 5.35849 17.0441 4.07547 16.3498C2.80755 15.6404 1.81132 14.6743 1.08679 13.4517C0.362264 12.2139 0 10.8026 0 9.21771C0 7.61771 0.362264 6.20639 1.08679 4.98375C1.81132 3.74601 2.80755 2.77997 4.07547 2.08564C5.3434 1.3762 6.8 1.02148 8.44528 1.02148C10.1057 1.02148 11.5698 1.3762 12.8377 2.08564C14.1057 2.77997 15.1019 3.74601 15.8264 4.98375C16.5509 6.20639 16.9132 7.61771 16.9132 9.21771C16.9132 10.8026 16.5509 12.2139 15.8264 13.4517C15.117 14.6743 14.1283 15.6404 12.8604 16.3498C11.5925 17.0441 10.1358 17.3913 8.49057 17.3913ZM8.49057 13.5422C9.30566 13.5422 10.0226 13.3611 10.6415 12.9988C11.2604 12.6215 11.7434 12.1083 12.0906 11.4592C12.4377 10.8102 12.6113 10.063 12.6113 9.21771C12.6113 8.37243 12.4302 7.62526 12.0679 6.9762C11.7208 6.31205 11.2302 5.79884 10.5962 5.43658C9.97736 5.05922 9.26038 4.87054 8.44528 4.87054C7.64528 4.87054 6.9283 5.05922 6.29434 5.43658C5.67547 5.79884 5.18491 6.31205 4.82264 6.9762C4.47547 7.62526 4.30189 8.37243 4.30189 9.21771C4.30189 10.063 4.48302 10.8102 4.84528 11.4592C5.20755 12.1083 5.69811 12.6215 6.31698 12.9988C6.95094 13.3611 7.67547 13.5422 8.49057 13.5422Z" fill="black"/><path d="M55.5736 7.63281H60.754V10.6517H54.9336L55.5736 7.63281Z" fill="black"/></svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">페어 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 3.5L6 8L10.5 3.5" stroke="#999999" stroke-width="1.5"/></svg></a></li>
+      <li><a href="#">참가 신청 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 3.5L6 8L10.5 3.5" stroke="#999999" stroke-width="1.5"/></svg></a></li>
+      <li><a href="#">페어스토리</a></li>
+      <li><a href="#">포트폴리오</a></li>
+      <li><a href="#">공지사항</a></li>
+      <li><a href="#">바이어 등록</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="avatar"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%23E0E0E0'/%3E%3C/svg%3E" alt="profile"></div>
+      <button class="globe-btn" aria-label="언어 선택"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22.5882 11.9997C22.5897 14.0798 21.9777 16.1142 20.8285 17.8485C19.6794 19.5829 18.0442 20.9403 16.1273 21.7512C14.2104 22.562 12.0968 22.7902 10.0508 22.4073C8.00485 22.0244 6.1172 21.0473 4.62384 19.5982C3.13048 18.1492 2.09767 16.2924 1.6545 14.26C1.21133 12.2277 1.37747 10.1098 2.13215 8.17127C2.88684 6.23273 4.19658 4.55947 5.89766 3.36066C7.59874 2.16185 9.61569 1.49067 11.6964 1.43103C11.8966 1.40515 12.0993 1.40515 12.2996 1.43103C15.0536 1.50757 17.6692 2.65437 19.5905 4.62767C21.5118 6.60097 22.5872 9.24654 22.5882 11.9997ZM8.45585 20.3766C8.68232 20.4719 8.91191 20.5579 9.14462 20.6345C7.75747 18.2288 7.03212 15.4992 7.04222 12.7227H2.92301C3.0574 14.3819 3.64418 15.9726 4.61961 17.3219C5.59504 18.6713 6.92182 19.7278 8.45585 20.3766ZM3.6091 8.46078C3.23391 9.3458 3.00318 10.2852 2.92569 11.2433H7.04222C7.03386 8.48354 7.74854 5.7697 9.1152 3.37156C8.89319 3.44551 8.67341 3.52837 8.45585 3.62014C6.2732 4.54453 4.53535 6.28019 3.6091 8.46078ZM15.4719 11.2433C15.4389 10.2065 15.3222 9.17406 15.1228 8.15606C14.9278 7.11458 14.6076 6.10044 14.1692 5.13568C13.5714 3.86338 12.8198 3.03344 12.1672 2.90781C12.0544 2.90613 11.9416 2.90613 11.8288 2.90781C11.1761 3.03344 10.4245 3.86338 9.82669 5.13702C9.38878 6.10184 9.06905 7.11597 8.87446 8.1574C8.67513 9.17495 8.5584 10.2069 8.5254 11.2433H15.4719ZM14.1692 18.829C14.6077 17.8642 14.9278 16.8501 15.1228 15.8086C15.3216 14.791 15.4379 13.759 15.4705 12.7227H8.52674C8.55971 13.7595 8.67645 14.7919 8.8758 15.8099C9.07046 16.8509 9.39018 17.8646 9.82803 18.829C10.4793 20.2136 11.3112 21.0742 12 21.0742C12.6887 21.0742 13.5206 20.2136 14.1706 18.829H14.1692ZM20.3909 15.5386C20.7702 14.6432 21.0019 13.6922 21.0769 12.7227H16.9551C16.9658 15.5001 16.2404 18.2308 14.8527 20.6372C15.0854 20.5606 15.3159 20.4742 15.5441 20.3779C17.7265 19.4539 19.4643 17.7187 20.3909 15.5386ZM15.5441 3.62014C15.3263 3.52828 15.105 3.44491 14.8807 3.37022C16.2475 5.76832 16.9622 8.48219 16.9537 11.2419H21.0743C20.9346 9.58865 20.3457 8.00489 19.3711 6.66165C18.3965 5.31842 17.0732 4.26673 15.5441 3.62014Z" fill="black" stroke="black" stroke-width="0.2"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+    <!-- A. 마이페이지 신청 내역 -->
+    <div class="screen" id="s-mypage">
+      <div class="pbanner"><h2>마이페이지</h2></div>
+      <div class="mp">
+        <div class="sidenav"><button>내정보</button><button class="on">신청 내역</button></div>
+        <div>
+          <div class="sh">참가 신청 내역</div>
+          <div class="box">
+            <div class="fairrow">
+              <div><div class="nm">고양일러스트레이션페어 V.1</div><div class="dt">27.03.12 ~ 03.14 · 크리에이터 M · 부스 M-B12</div></div>
+              <div style="display:flex;gap:8px;align-items:center"><span class="lab b">참가 확정</span><button class="btn btn-o btn-s">자세히 보기</button></div>
+            </div>
+            <div class="addarea">
+              <div class="addhead">
+                <div><b>부대시설·벽체·초대권 추가 신청</b><div class="per" id="perText"></div></div>
+                <button class="btn btn-k btn-s" id="goForm" onclick="show('form')">신청하기</button>
+              </div>
+              <div id="subList"></div>
+              <p class="note" id="closedNote"></p>
+            </div>
+          </div>
+          <div class="box" style="margin-top:12px">
+            <div class="fairrow" style="border-bottom:0">
+              <div><div class="nm">서울일러스트레이션페어 V.23</div><div class="dt">27.07.29 ~ 08.01 · 신청일 26.09.18</div></div>
+              <div style="display:flex;gap:8px;align-items:center"><span class="lab g">신청 완료</span><button class="btn btn-o btn-s">자세히 보기</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B. 신청 화면 -->
+    <div class="screen" id="s-form" style="display:none">
+      <div class="fp">
+        <div>
+          <div class="fhero">
+            <h3 id="fTitle">부대시설·벽체·초대권 신청</h3>
+            <p id="fDesc"></p>
+            <div class="notice" id="fNotice"></div>
+          </div>
+
+          <div class="fcard">
+            <div class="stitle"><span class="snum">1</span><span data-ko="참가자 정보" data-en="Participant"></span></div>
+            <div class="fgrid">
+              <div class="fld"><span class="flabel" data-ko="담당자명" data-en="Name"></span><div class="ro">김하늘<em data-ko="자동 입력" data-en="Auto-filled"></em></div></div>
+              <div class="fld"><span class="flabel" data-ko="작가명 또는 기업명" data-en="Artist or company name"></span><div class="ro">하늘공방<em data-ko="자동 입력" data-en="Auto-filled"></em></div></div>
+              <div class="fld"><span class="flabel" data-ko="부스번호" data-en="Booth"></span><div class="ro">M-B12 · 크리에이터 M<em data-ko="자동 입력" data-en="Auto-filled"></em></div></div>
+              <div class="fld"><span class="flabel" data-ko="수신용 이메일" data-en="Email"></span><div class="ro">haneul.shop@example.com<em data-ko="자동 입력" data-en="Auto-filled"></em></div></div>
+            </div>
+          </div>
+
+          <div class="fcard">
+            <div class="stitle"><span class="snum">2</span><span data-ko="부대시설 추가" data-en="Additional facilities"></span><span class="opt" data-ko="필요한 품목만 선택" data-en="Select only what you need"></span></div>
+            <div class="basebox" id="baseBox"></div>
+            <div id="itemRows"></div>
+          </div>
+
+          <div class="fcard">
+            <div class="stitle"><span class="snum">3</span><span data-ko="기본 제공 부대시설 취소" data-en="Cancel basic package items"></span><span class="opt" data-ko="선택" data-en="Optional"></span></div>
+            <div class="sec-toggle" onclick="toggleBC()"><span class="chk" id="bcChk"></span><span data-ko="기본 제공 부대시설 중 쓰지 않을 품목이 있어요" data-en="I won't use some basic package items"></span></div>
+            <div id="bcArea" style="display:none;margin-top:12px">
+              <div class="basebox" data-ko="기본 제공 부대시설은 취소할 수 있지만 금액은 환불되지 않아요. 행사 현장에서는 취소할 수 없어요." data-en="Basic package items can be cancelled but are not refundable. They cannot be cancelled on site."></div>
+              <div id="bcRows"></div>
+            </div>
+          </div>
+
+          <div class="fcard">
+            <div class="stitle"><span class="snum">4</span><span data-ko="부스 벽체" data-en="Booth walls"></span><span class="opt" data-ko="선택" data-en="Optional"></span></div>
+            <div class="fld">
+              <span class="flabel" data-ko="4-1 벽체 추가·제거 요청" data-en="4-1 Add or remove wall panels"></span>
+              <textarea class="inp" id="wallReq" maxlength="500" oninput="calc()" data-ph-ko="예: B11 쪽 날개벽을 제거해 주세요. 팀부스입니다." data-ph-en="e.g. Please remove the side wall facing B11. We are a team booth."></textarea>
+              <p class="note" style="margin-top:6px" data-ko="요청은 무료이고, 사무국이 반영 가능 여부를 확인한 뒤 메일로 안내해요." data-en="Requests are free. Our team will check and reply by email."></p>
+            </div>
+            <div class="fld">
+              <span class="flabel" data-ko="4-2 페인트칠 할 면 선택" data-en="4-2 Choose walls to paint"></span>
+              <p class="note" data-ko="칠할 면을 눌러 선택하세요. 1칸(1m × 2.4m)당 110,000원 (VAT 포함)" data-en="Tap the walls to paint. 110,000 KRW per panel (1m × 2.4m), VAT included" id="paintGuide"></p>
+              <div class="booth" id="walls"></div>
+              <div class="floor" data-ko="▲ 통로 쪽 · 내 부스 M-B12" data-en="▲ Aisle side · Booth M-B12"></div>
+            </div>
+            <div class="fld" id="colorFld" style="display:none">
+              <span class="flabel"><span data-ko="페인트 컬러 코드" data-en="Paint color code"></span><span class="req">*</span></span>
+              <input class="inp" id="color" oninput="calc()" data-ph-ko="KCC 컬러뱅크 VOL.06 코드 (예: NA0815)" data-ph-en="KCC Color Bank VOL.06 code (e.g. NA0815)">
+              <div class="err" id="colorErr" data-ko="페인트 컬러 코드를 입력해 주세요." data-en="Please enter a paint color code."></div>
+            </div>
+          </div>
+
+          <div class="fcard">
+            <div class="stitle"><span class="snum">5</span><span data-ko="초대권 추가 구매" data-en="Additional invitations"></span><span class="opt" data-ko="1매 8,800원 · 모바일 초대권" data-en="8,800 KRW each · mobile ticket" id="tkOpt"></span></div>
+            <div class="basebox" data-ko="초대권은 요일별로 나눠 신청해 주세요. 비매품이며 다른 사람에게 판매할 수 없어요. 환불은 개최 전날(3월 11일)까지만 가능해요." data-en="Please request by day. Tickets are not for resale. Refunds are available until March 11."></div>
+            <div id="tkRows"></div>
+          </div>
+
+          <div class="fcard">
+            <div class="stitle"><span class="snum">6</span><span data-ko="결제와 동의" data-en="Payment and agreement"></span></div>
+            <div class="terms" id="terms"></div>
+            <div class="agree" onclick="toggleAgree()"><span class="chk" id="agChk"></span><span data-ko="취소·환불 기준을 확인했고 동의해요. (필수)" data-en="I have read and agree to the cancellation and refund policy. (Required)"></span></div>
+            <div class="err" id="agErr" data-ko="취소·환불 기준에 동의해 주세요." data-en="Please agree to the policy."></div>
+          </div>
+        </div>
+
+        <aside class="summary">
+          <h4 data-ko="신청 요약" data-en="Summary"></h4>
+          <div id="sumRows"></div>
+          <div class="sdiv"></div>
+          <div class="stotal"><span data-ko="결제 금액" data-en="Total"></span><b id="total">0원</b></div>
+          <div class="paybox" id="payBox"></div>
+          <button class="btn btn-k btn-w" id="submitBtn" onclick="submitForm()"></button>
+          <div class="err" id="emptyErr" style="text-align:center" data-ko="신청할 항목을 하나 이상 선택해 주세요." data-en="Please select at least one item."></div>
+          <button class="btn btn-l btn-w" style="margin-top:8px" onclick="show('mypage')" data-ko="신청 내역으로" data-en="Back"></button>
+        </aside>
+      </div>
+    </div>
+
+    <!-- C. 가상계좌 발급 / 접수 완료 -->
+    <div class="screen" id="s-va" style="display:none">
+      <div class="done" id="doneBox"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ═════════ 4. 화면 요건 ═════════ -->
+<section class="doc" id="u4"><div class="wrap">
+  <h2>4. 화면 요건</h2>
+  <h3 class="sub">4.1 A. 마이페이지 신청 내역 › 추가 신청 영역</h3>
+  <div class="g2">
+    <div class="card">
+      <div class="grp">4.1.1 노출</div>
+      <ul class="dash">
+        <li>참가 확정 상태인 페어 카드 아래에만 추가 신청 영역이 보임.</li>
+        <li>부스 신청 내역과 섞이지 않게 카드 안에서 구분선 아래에 둠.</li>
+        <li>신청 기간 문구를 항상 보여줌: 신청 기간 2027년 1월 5일(화) 10:00 ~ 2월 12일(금) 14:00.</li>
+        <li>내가 제출한 신청을 제출 단위로 묶어 최신순으로 보여줌.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="grp">4.1.2 기간별 버튼 상태</div>
+      <div class="tbox"><table class="t">
+        <thead><tr><th>상태</th><th>신청하기</th><th>취소 버튼</th></tr></thead>
+        <tbody>
+          <tr><td>시작 전</td><td>비활성, 시작 일시 안내</td><td>없음</td></tr>
+          <tr><td>기간 안</td><td>활성</td><td>입금 전 전체 취소, 입금 후 일부 취소</td></tr>
+          <tr><td>종료 후</td><td>숨김</td><td>숨김, 사무국 문의 안내</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" style="margin-top:6px">초대권 일부 취소는 기간이 끝나도 개최 전날 23:59까지 가능함. (어드민 미결 Q1 확정 시 조정)</p>
+    </div>
+    <div class="card">
+      <div class="grp">4.1.3 신청 건 카드</div>
+      <ul class="dash">
+        <li>신청번호, 제출 일시, 상태 라벨, 품목별 수량과 금액, 결제 금액을 보여줌.</li>
+        <li>입금 대기: 입금 계좌 보기, 신청 취소 버튼, 입금 기한.</li>
+        <li>입금 완료: 일부 취소 버튼.</li>
+        <li>환불 예정: 환불 금액과 환불 예정일.</li>
+        <li>벽체 요청: 사무국 확인 중, 반영 예정, 반영 불가와 사유.</li>
+        <li>기본 제공 취소: 접수 완료, 환불 없음.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="grp">4.1.4 상태 라벨</div>
+      <ul class="dash">
+        <li>입금 대기, 입금 완료, 환불 예정, 환불 완료, 신청 취소, 입금 기한 만료, 접수 완료.</li>
+        <li>디자인 시스템 Label 컴포넌트를 씀. 성공·경고 색이 없어 입금 완료는 파랑, 입금 대기와 만료는 Alert 색, 나머지는 회색으로 둠.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">4.2 B. 신청 화면</h3>
+  <div class="g2">
+    <div class="card">
+      <div class="grp">4.2.1 구성</div>
+      <ul class="dash">
+        <li>왼쪽에 섹션 6개, 오른쪽에 따라 내려오는 신청 요약을 둠. 모바일은 요약을 맨 아래로 내림.</li>
+        <li>섹션 순서: 참가자 정보, 부대시설 추가, 기본 제공 취소, 부스 벽체, 초대권, 결제와 동의.</li>
+        <li>상단 안내 문구는 어드민 안내 문구(국문·영문)를 그대로 씀.</li>
+        <li>참가자 정보는 신청 정보에서 불러오고 수정할 수 없음.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="grp">4.2.2 부대시설 추가</div>
+      <ul class="dash">
+        <li>먼저 내 부스의 기본 제공 수량을 보여줌. 예: 크리에이터 M 조명 2, 안내데스크 1, 의자 1.</li>
+        <li>품목마다 이름, 단가, 수량 선택, 소계를 보여줌.</li>
+        <li>수량 상한 = 1인 최대 − 이미 신청한 수량(입금 대기 포함). 남은 수량을 품목 아래에 표시함.</li>
+        <li>남은 수량이 0이면 그 품목은 흐리게 보이고 수량을 늘릴 수 없음.</li>
+        <li>어드민에서 노출 OFF한 품목은 보이지 않음.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="grp">4.2.3 기본 제공 취소</div>
+      <ul class="dash">
+        <li>체크박스를 켜야 펼쳐지는 선택 섹션임.</li>
+        <li>내 부스 기본 제공 품목만 나오고, 수량 상한은 기본 제공 수량 − 이미 취소한 수량임.</li>
+        <li>환불되지 않는다는 문구를 항상 같이 보여줌.</li>
+        <li>요약에는 0원, 환불 없음으로 표시됨.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="grp">4.2.4 부스 벽체</div>
+      <ul class="dash">
+        <li>벽체 추가·제거 요청은 자유 입력 500자이고 금액이 없음.</li>
+        <li>페인트는 내 부스를 뒷벽, 왼쪽 날개벽, 오른쪽 날개벽 3면 그림으로 보여줌.</li>
+        <li>면마다 칸 수와 날개벽 방향(인접 부스 번호)을 함께 보여줌.</li>
+        <li>코너부스는 없는 날개벽 면을 빗금으로 막고 선택할 수 없게 함.</li>
+        <li>면을 하나라도 고르면 컬러 코드 입력칸이 나오고 필수가 됨.</li>
+        <li>금액 = 선택 면 칸 수 합 × 100,000 × 1.1, 요약에 바로 반영됨.</li>
+        <li>부스 타입이 페인트 신청 불가(예: 기업 독립부스)면 4-2 영역 대신 안내 문구만 보여줌.</li>
+        <li>칸 수와 인접 부스 번호는 어드민 부스 타입 설정과 부스 배치도 데이터에서 불러옴.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="grp">4.2.5 초대권</div>
+      <ul class="dash">
+        <li>요일은 행사 기간에서 자동으로 만들어짐: 3월 12일(금), 13일(토), 14일(일).</li>
+        <li>요일마다 수량 선택, 상한은 요일별 1인 최대 − 이미 신청한 매수임.</li>
+        <li>어드민에서 노출 OFF한 요일은 보이지 않음.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="grp">4.2.6 신청 요약과 제출</div>
+      <ul class="dash">
+        <li>고른 항목을 실시간으로 묶어 보여주고 결제 금액을 크게 표시함.</li>
+        <li>결제 수단은 부스비 결제와 같은 D-180 분기를 따름. 고일페 V.1은 신청 기간(1/5~2/12)이 모두 개최 180일 안이라 토스 가상계좌만 씀.</li>
+        <li>다른 페어에서 신청 기간이 D-180 전에 열리면 퀵계좌이체로 결제하고, 1건 200만원 이상이면 사무국 계좌 입금 안내로 바뀜.</li>
+        <li>가상계좌는 입금 기한 72시간을 함께 안내함.</li>
+        <li>결제 금액이 0원이면(기본 제공 취소, 벽체 요청만) 버튼이 접수하기로 바뀌고 계좌를 발급하지 않음.</li>
+        <li>아무것도 고르지 않으면 제출할 수 없음.</li>
+        <li>한 번 제출하면 가상계좌 1개가 발급됨. 어드민에는 구분별 신청 건으로 나뉘고 같은 신청번호로 묶임.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">4.3 C. 가상계좌 발급 화면</h3>
+  <ul class="dash">
+    <li>은행, 계좌번호(복사 버튼), 예금주, 입금 금액, 입금 기한을 보여줌.</li>
+    <li>같은 내용을 수신용 이메일로 보냄. 알림톡은 OCH-1598 완료 뒤 붙임.</li>
+    <li>입금 기한이 지나면 신청이 자동으로 취소되고, 다시 신청할 수 있음.</li>
+    <li>해외 참가자는 가상계좌 대신 해외 송금 안내를 보여주고, 사무국 확인 뒤 입금 완료로 바뀜.</li>
+  </ul>
+
+  <h3 class="sub">4.4 D. 취소와 환불</h3>
+  <div class="g2">
+    <div class="card">
+      <div class="grp">4.4.1 입금 전 취소</div>
+      <ul class="dash">
+        <li>입금 대기 신청은 품목별로 나누지 않고 그 제출 전체를 취소함.</li>
+        <li>일부만 바꾸고 싶으면 전체 취소 뒤 다시 신청하도록 안내함.</li>
+        <li>취소하면 발급된 가상계좌로는 더 이상 입금할 수 없음.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="grp">4.4.2 입금 후 일부 취소</div>
+      <ul class="dash">
+        <li>취소할 품목과 수량을 고르면 환불 금액이 계산됨.</li>
+        <li>환불 계좌: 저장된 계좌가 있으면 기본 선택, 없으면 은행·계좌번호·예금주 입력.</li>
+        <li>다음에도 이 계좌 사용 체크 시 회원 정보에 저장함.</li>
+        <li>예금주가 참가자 성함과 다르면 환불이 어려울 수 있다는 안내를 보여줌.</li>
+        <li>환불 예정일은 매달 둘째·넷째 주 목요일 중 가장 가까운 날로 보여줌.</li>
+        <li>페인트는 시공 준비 때문에 신청 기간 안에만 취소할 수 있음.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ═════════ 5. 화면 문구 ═════════ -->
+<section class="doc" id="u5"><div class="wrap">
+  <h2>5. 화면 문구</h2>
+  <p class="lead">soo에게 넘길 국문 문구. 영문은 목업의 해외 토글로 확인함.</p>
+  <div class="tbox"><table class="t">
+    <thead><tr><th style="width:200px">위치</th><th>문구</th></tr></thead>
+    <tbody id="copyRows"></tbody>
+  </table></div>
+</div></section>
+
+<!-- ═════════ 6. 예외와 검증 ═════════ -->
+<section class="doc" id="u6"><div class="wrap">
+  <h2>6. 예외와 검증</h2>
+  <div class="tbox"><table class="t">
+    <thead><tr><th style="width:40px">No</th><th style="width:300px">상황</th><th>화면 처리</th></tr></thead>
+    <tbody id="exRows"></tbody>
+  </table></div>
+</div></section>
+
+<!-- ═════════ 7. 미결 사항 ═════════ -->
+<section class="doc" id="u7"><div class="wrap">
+  <h2>7. 미결 사항</h2>
+  <p class="lead">참가자 화면에서 새로 생긴 질문. 공통 질문(환불 금액, 입금 기한, 해외 결제 등)은 어드민 기획서 9장을 따름.</p>
+  <div class="tbox"><table class="t">
+    <thead><tr><th style="width:60px">No</th><th>질문</th><th>문서에 넣은 기본안</th><th style="width:110px">확인할 사람</th></tr></thead>
+    <tbody>
+      <tr><td><b>U1</b></td><td>한 번 제출에 가상계좌 1개로 할지, 부대시설·벽체·초대권마다 따로 발급할지</td><td>제출 1번 = 가상계좌 1개, 어드민에서는 구분별로 나눠 보임</td><td>지니 · 데이먼</td></tr>
+      <tr><td><b>U2</b></td><td>페인트 면 선택과 자동 계산을 개발할 수 있는지, 인접 부스 번호를 부스 배치도 데이터에서 가져올 수 있는지</td><td>가능하다고 보고 기획, 어렵다면 면 체크박스 3개 + 인접 부스 직접 입력으로 낮춤</td><td>데이먼 · soo</td></tr>
+      <tr><td><b>U3</b></td><td>입금 전 신청을 품목별로 일부 취소할 수 있게 할지</td><td>전체 취소만 허용 (가상계좌 금액을 바꿀 수 없기 때문)</td><td>데이먼</td></tr>
+      <tr><td><b>U4</b></td><td>페인트를 신청 기간 뒤에도 취소할 수 있게 할지</td><td>기간 안에만 취소 가능, 뒤에는 사무국 문의</td><td>사무국</td></tr>
+      <tr><td><b>U5</b></td><td>신청 화면 디자인을 Colin이 Figma로 다시 그릴지, 이 목업 기준으로 바로 개발할지</td><td>Figma 정리 후 개발</td><td>지니 · Colin</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<footer><div class="wrap">고일페 V.1 부대시설·벽체·초대권 신청 참가자 화면 기획서 v0.1 · 목업 데이터는 모두 예시 값임</div></footer>
+
+<!-- 모달: 입금 계좌 보기 / 전체 취소 / 일부 취소 -->
+<div class="mbg" id="mVa" onclick="bg(event,this)"><div class="modal">
+  <h4>입금 계좌</h4><p class="ms" id="mVaSub"></p>
+  <div class="va" id="mVaBody" style="margin:0"></div>
+  <div class="mfoot"><button class="btn btn-k" onclick="closeM('mVa')">확인</button></div>
+</div></div>
+
+<div class="mbg" id="mCancelAll" onclick="bg(event,this)"><div class="modal">
+  <h4>신청을 취소할까요?</h4>
+  <p class="ms" id="mCaSub"></p>
+  <div class="basebox" style="margin:0">아직 입금 전이라 환불할 금액은 없어요. 취소하면 발급된 계좌로는 입금할 수 없어요. 일부만 바꾸려면 취소한 뒤 다시 신청해 주세요.</div>
+  <div class="mfoot"><button class="btn btn-l" onclick="closeM('mCancelAll')">닫기</button><button class="btn btn-k" onclick="cancelAll()">신청 취소</button></div>
+</div></div>
+
+<div class="mbg" id="mPart" onclick="bg(event,this)"><div class="modal">
+  <h4>일부 취소</h4><p class="ms" id="mPtSub"></p>
+  <div id="ptRows"></div>
+  <div class="srow" style="margin-top:8px"><span>환불 금액</span><b id="ptAmt" style="color:var(--primary)">0원</b></div>
+  <div class="sdiv"></div>
+  <span class="flabel">환불 받을 계좌</span>
+  <div class="radio on" id="accSaved" onclick="pickAcc(true)"><span class="dot"></span><span>저장된 계좌 · 국민은행 123456-00-****** 김하늘</span></div>
+  <div class="radio" id="accNew" onclick="pickAcc(false)"><span class="dot"></span><span>다른 계좌 입력</span></div>
+  <div id="accForm" style="display:none">
+    <div class="fgrid" style="margin-top:6px">
+      <select class="inp"><option>은행 선택</option><option>국민은행</option><option>신한은행</option><option>우리은행</option><option>하나은행</option><option>농협은행</option><option>카카오뱅크</option><option>토스뱅크</option></select>
+      <input class="inp" placeholder="예금주">
+    </div>
+    <input class="inp" style="margin-top:10px" placeholder="계좌번호 (숫자만)">
+    <div class="agree" style="margin-top:10px" onclick="this.querySelector('.chk').classList.toggle('on')"><span class="chk on"></span><span>다음에도 이 계좌 사용</span></div>
+    <p class="note" style="margin-top:6px">예금주가 참가자 성함과 다르면 환불이 어려울 수 있어요.</p>
+  </div>
+  <p class="note" style="margin-top:10px" id="ptDate"></p>
+  <div class="err" id="ptErr">취소할 수량을 선택해 주세요.</div>
+  <div class="mfoot"><button class="btn btn-l" onclick="closeM('mPart')">닫기</button><button class="btn btn-k" onclick="partSave()">취소 신청</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const won=n=>n.toLocaleString('ko-KR');
+let PER='open', OS=false, AGREE=false, BCON=false;
+const ITEMS=[
+  {n:'전기',en:'Electricity',u:'1kW',p:55000,usd:40,max:5,had:1},
+  {n:'조명',en:'Lighting',u:'1ea',p:33000,usd:24,max:6,had:1},
+  {n:'안내데스크',en:'Info desk',u:'1ea',p:33000,usd:24,max:6,had:0},
+  {n:'의자',en:'Chair',u:'1ea',p:11000,usd:8,max:5,had:0},
+  {n:'유선 인터넷',en:'Wired internet',u:'1회선',p:220000,usd:160,max:3,had:0},
+  {n:'국내 전화선',en:'Phone line (domestic)',u:'1회선',p:99000,usd:72,max:1,had:0,krOnly:true},
+];
+const BASE=[{n:'조명',en:'Lighting',q:2,done:0},{n:'안내데스크',en:'Info desk',q:1,done:0},{n:'의자',en:'Chair',q:1,done:1}];
+const DAYS=[{d:'3월 12일 (금)',en:'Fri, Mar 12',max:50,had:20},{d:'3월 13일 (토)',en:'Sat, Mar 13',max:50,had:0},{d:'3월 14일 (일)',en:'Sun, Mar 14',max:50,had:10}];
+const BOOTH={back:2,wing:2,corner:false,left:'M-B11',right:'M-B13'};
+let Q=ITEMS.map(()=>0), BC=BASE.map(()=>0), TK=DAYS.map(()=>0), W={left:false,back:false,right:false};
+const PAINT=110000, TKP=8800;
+
+let SUBS=[
+  {no:'GIF1-S-000277',at:'2027.01.08 14:20',st:'입금 대기',due:'1월 11일(월) 14:20까지',lines:[['초대권 금 20매',176000],['초대권 일 10매',88000]],amt:264000},
+  {no:'GIF1-S-000201',at:'2027.01.07 21:15',st:'입금 완료',lines:[['페인트 뒷벽 2칸 · NA0815',220000],['기본 제공 의자 1 취소',0],['벽체 요청 · M-B11 쪽 날개벽 제거',0]],amt:220000,extra:[['벽체 요청','사무국 확인 중']],paint:true},
+  {no:'GIF1-S-000184',at:'2027.01.06 14:20',st:'입금 완료',lines:[['전기 1',55000],['조명 2',66000]],amt:121000,parts:[{n:'전기',q:1,p:55000},{n:'조명',q:1,p:33000}],extra:[['조명 1 취소','33,000원 환불 예정 · 1월 28일(목)']]},
+];
+
+/* 공통 */
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+function openM(id){$(id).classList.add('show')}
+function closeM(id){$(id).classList.remove('show')}
+function bg(e,el){if(e.target===el)el.classList.remove('show')}
+function segOn(id,i){document.querySelectorAll('#'+id+' button').forEach((b,j)=>b.classList.toggle('on',j===i))}
+function T(ko,en){return OS?en:ko}
+const money=(n)=>OS?'$'+won(n):won(n)+'원';
+function priceOf(it){return OS?it.usd:it.p}
+function show(s){
+  ['mypage','form','va'].forEach(k=>$('s-'+k).style.display=k===s?'':'none');
+  segOn('scrSeg',['mypage','form','va'].indexOf(s));
+  $('url').textContent={mypage:'ocreo.kr/mypage/history',form:'ocreo.kr/mypage/gif1/facility',va:'ocreo.kr/mypage/gif1/facility/complete'}[s];
+  if(s==='form'&&PER!=='open'){toast('신청 기간이 아니라 화면 확인용으로만 열었어요.')}
+  if(s==='va'&&!$('doneBox').innerHTML)renderDone(264000,'GIF1-S-000277');
+}
+function setPer(p){PER=p;segOn('perSeg',['before','open','closed'].indexOf(p));renderMy()}
+function setCur(v){OS=v;segOn('curSeg',v?1:0);applyLang();renderForm();renderMy()}
+function applyLang(){
+  document.querySelectorAll('[data-ko]').forEach(el=>el.textContent=OS?el.dataset.en:el.dataset.ko);
+  document.querySelectorAll('[data-ph-ko]').forEach(el=>el.placeholder=OS?el.dataset.phEn:el.dataset.phKo);
+  $('fDesc').innerHTML=T('기본 제공되는 부대시설 외에 추가로 필요한 품목, 벽체 요청, 초대권을 한 번에 신청할 수 있어요.<br>제출하면 내 전용 입금 계좌가 발급되고, 기한 안에 입금하면 신청이 완료돼요.','Request additional facilities, wall changes and invitations in one form.<br>Payment is made by international wire transfer and confirmed by our team.');
+  $('fNotice').innerHTML=T('<b>신청 기간</b> 2027년 1월 5일(화) 10:00 ~ 2월 12일(금) 14:00<br>행사 현장에서는 추가와 취소가 어려울 수 있으니 기간 안에 신청해 주세요.','<b>Request period</b> Jan 5, 2027 10:00 ~ Feb 12, 2027 14:00 (KST)<br>Changes on site may not be possible.');
+  $('fTitle').textContent=T('부대시설·벽체·초대권 신청','Facilities, walls and invitations');
+  $('terms').innerHTML=T('추가 신청은 신청 기간 안에 마이페이지에서 취소할 수 있어요.<br>입금 전 취소는 신청 전체가 취소되고, 입금 후 취소는 고른 수량만큼 환불돼요.<br>기본 제공 부대시설 취소는 환불되지 않아요.<br>초대권 환불은 개최 전날(3월 11일)까지 가능해요.<br>환불은 매달 둘째·넷째 주 목요일에 처리돼요.','You can cancel within the request period on My Page.<br>Cancelling before payment cancels the whole request. After payment, the selected quantity is refunded.<br>Basic package cancellations are not refundable.<br>Invitation refunds are available until March 11.');
+  $('paintGuide').textContent=T('칠할 면을 눌러 선택하세요. 1칸(1m × 2.4m)당 110,000원 (VAT 포함)','Tap the walls to paint. $80 per panel (1m × 2.4m)');
+  $('tkOpt').textContent=T('1매 8,800원 · 모바일 초대권','$6.5 each · mobile ticket');
+}
+
+/* A. 마이페이지 */
+function renderMy(){
+  const per={before:'신청 기간 2027년 1월 5일(화) 10:00 ~ 2월 12일(금) 14:00 · 1월 5일 10:00부터 신청할 수 있어요.',open:'신청 기간 2027년 1월 5일(화) 10:00 ~ 2월 12일(금) 14:00',closed:'신청 기간이 끝났어요. (2월 12일(금) 14:00 마감)'}[PER];
+  $('perText').textContent=per;
+  const g=$('goForm');g.style.display=PER==='closed'?'none':'';g.disabled=PER==='before';
+  $('closedNote').textContent=PER==='closed'?'신청 내용을 바꾸려면 사무국 1:1 문의로 연락해 주세요.':'';
+  const subs=PER==='before'?[]:SUBS;
+  $('subList').innerHTML=subs.length?subs.map((s,i)=>{
+    const lab={'입금 대기':'w','입금 완료':'b','신청 취소':'g','환불 예정':'g','접수 완료':'g','입금 기한 만료':'w'}[s.st]||'g';
+    let acts=[];
+    if(PER==='open'&&s.st==='입금 대기'){acts.push(`<button class="btn btn-k btn-s" onclick="openVa(${i})">입금 계좌 보기</button>`,`<button class="btn btn-o btn-s" onclick="openCa(${i})">신청 취소</button>`)}
+    if(PER==='open'&&s.st==='입금 완료'&&s.amt>0)acts.push(`<button class="btn btn-o btn-s" onclick="openPart(${i})">일부 취소</button>`);
+    if(PER==='closed'&&s.st==='입금 대기')acts.push(`<button class="btn btn-k btn-s" onclick="openVa(${i})">입금 계좌 보기</button>`);
+    return `<div class="sub-item"><div class="top"><div><span class="no">${s.no} · ${s.at}</span></div><span class="lab ${lab}">${s.st}</span></div>
+      <div class="lines">${s.lines.map(l=>`<div><span>${l[0]}</span><span>${l[1]?won(l[1])+'원':'0원'}</span></div>`).join('')}
+      <div style="border-top:1px solid var(--e5);margin-top:4px;padding-top:6px"><b>결제 금액</b><b>${won(s.amt)}원</b></div>
+      ${(s.extra||[]).map(e=>`<div style="color:var(--e3)"><span>${e[0]}</span><span>${e[1]}</span></div>`).join('')}
+      ${s.st==='입금 대기'?`<div style="color:var(--alert)"><span>입금 기한</span><span>${s.due}</span></div>`:''}</div>
+      ${acts.length?`<div class="acts">${acts.join('')}</div>`:''}</div>`}).join('')
+    : `<div class="empty">${PER==='before'?'신청 기간이 시작되면 이곳에서 신청할 수 있어요.':'아직 추가 신청 내역이 없어요.'}</div>`;
+}
+function openVa(i){const s=SUBS[i];$('mVaSub').textContent=s.no;$('mVaBody').innerHTML=vaHtml(s.amt,s.due);openM('mVa')}
+function vaHtml(a,due){return `<div><span>은행</span><b>국민은행</b></div><div><span>계좌번호</span><b>000000-00-000000 <button class="btn btn-o btn-s" style="height:24px;margin-left:6px" onclick="toast('계좌번호를 복사했어요.')">복사</button></b></div><div><span>예금주</span><b>(주)오씨메이커스</b></div><div><span>입금 금액</span><b class="big">${won(a)}원</b></div><div><span>입금 기한</span><b style="color:var(--alert)">${due}</b></div>`}
+let CI=-1;
+function openCa(i){CI=i;$('mCaSub').textContent=SUBS[i].no+' · '+won(SUBS[i].amt)+'원';openM('mCancelAll')}
+function cancelAll(){SUBS[CI].st='신청 취소';closeM('mCancelAll');renderMy();toast('신청을 취소했어요.')}
+let PT=[];
+function openPart(i){
+  CI=i;const s=SUBS[i];
+  PT=(s.parts||s.lines.filter(l=>l[1]>0).map(l=>({n:l[0],q:1,p:l[1]}))).map(x=>({...x,c:0}));
+  $('mPtSub').textContent=s.no+' · 입금 완료';
+  renderPart();$('ptErr').classList.remove('show');pickAcc(true);openM('mPart');
+}
+function renderPart(){
+  $('ptRows').innerHTML=PT.map((x,k)=>`<div class="irow" style="grid-template-columns:1fr auto 90px"><div><div class="nm">${x.n}</div><div class="pr">취소 가능 ${x.q} · ${won(x.p)}원</div></div>
+    <span class="stp"><button ${x.c<=0?'disabled':''} onclick="ptStep(${k},-1)">−</button><span>${x.c}</span><button ${x.c>=x.q?'disabled':''} onclick="ptStep(${k},1)">＋</button></span><div class="sum">${won(x.c*x.p)}원</div></div>`).join('')
+    +(SUBS[CI].paint?'<p class="note" style="margin-top:6px">페인트는 신청 기간 안에만 취소할 수 있어요.</p>':'');
+  const a=PT.reduce((s,x)=>s+x.c*x.p,0);$('ptAmt').textContent=won(a)+'원';
+  $('ptDate').textContent=a?'환불 예정일: 1월 28일(목) · 환불은 매달 둘째·넷째 주 목요일에 처리돼요.':'';
+}
+function ptStep(k,d){PT[k].c=Math.max(0,Math.min(PT[k].q,PT[k].c+d));renderPart()}
+function pickAcc(saved){$('accSaved').classList.toggle('on',saved);$('accNew').classList.toggle('on',!saved);$('accForm').style.display=saved?'none':''}
+function partSave(){
+  const a=PT.reduce((s,x)=>s+x.c*x.p,0);if(!a){$('ptErr').classList.add('show');return}
+  const s=SUBS[CI];s.extra=(s.extra||[]).concat(PT.filter(x=>x.c).map(x=>[x.n+' '+x.c+' 취소',won(x.c*x.p)+'원 환불 예정 · 1월 28일(목)']));
+  PT.forEach(x=>{if(s.parts){const p=s.parts.find(y=>y.n===x.n);if(p)p.q-=x.c}});
+  closeM('mPart');renderMy();toast('취소를 신청했어요. 환불 예정일에 입금돼요.');
+}
+
+/* B. 신청 화면 */
+function stepper(arr,k,max,cb){return `<span class="stp"><button ${arr[k]<=0?'disabled':''} onclick="${cb}(${k},-1)">−</button><span>${arr[k]}</span><button ${arr[k]>=max?'disabled':''} onclick="${cb}(${k},1)">＋</button></span>`}
+function renderForm(){
+  $('baseBox').innerHTML=T('<b>내 부스 기본 제공</b> 크리에이터 M · 조명 2 · 안내데스크 1 · 의자 1 · 초대권 20매<br>기본 제공 외에 더 필요한 수량만 선택해 주세요. 금액은 VAT 포함이에요.','<b>Your basic package</b> Booth M · Lighting 2 · Info desk 1 · Chair 1 · Invitations 20<br>Select only additional quantities.');
+  $('itemRows').innerHTML=ITEMS.map((it,k)=>{
+    if(OS&&it.krOnly)return '';
+    const max=it.max-it.had;const p=priceOf(it);
+    return `<div class="irow ${max<=0?'off':''}"><div><div class="nm">${OS?it.en:it.n}</div><div class="pr">${money(p)} / ${it.u}</div>
+      <div class="lim">${T(`1인 최대 ${it.max}`+(it.had?` · 이미 신청 ${it.had} · 남은 수량 ${max}`:''),`Max ${it.max}`+(it.had?` · requested ${it.had} · ${max} left`:''))}</div></div>
+      ${stepper(Q,k,max,'qStep')}<div class="sum">${money(Q[k]*p)}</div></div>`}).join('');
+  $('bcRows').innerHTML=BASE.map((b,k)=>{const max=b.q-b.done;
+    return `<div class="irow ${max<=0?'off':''}"><div><div class="nm">${T('기본 제공 ','Basic ')}${OS?b.en:b.n}</div><div class="lim">${T(`기본 제공 ${b.q}`+(b.done?` · 이미 취소 ${b.done}`:''),`Included ${b.q}`+(b.done?` · cancelled ${b.done}`:''))}</div></div>
+      ${stepper(BC,k,max,'bcStep')}<div class="sum">${T('환불 없음','No refund')}</div></div>`}).join('');
+  const w=(k,l,lEn,n,adj)=>{const none=k==='left'&&BOOTH.corner;return `<div class="wall ${k==='back'?'back':'wing'} ${none?'none':W[k]?'on':''}" onclick="pick('${k}')">
+    <span>${T(l,lEn)}</span><span>${none?T('없음','None'):n+T('칸',' panels')}</span>${adj?`<small>${adj} ${T('쪽','side')}</small>`:''}${W[k]&&!none?`<small>${T('선택됨','Selected')}</small>`:''}</div>`};
+  $('walls').innerHTML=w('left','왼쪽 날개벽','Left wall',BOOTH.wing,BOOTH.left)+w('back','뒷벽','Back wall',BOOTH.back,'')+w('right','오른쪽 날개벽','Right wall',BOOTH.wing,BOOTH.right);
+  $('tkRows').innerHTML=DAYS.map((d,k)=>{const max=d.max-d.had;
+    return `<div class="tkrow"><div><div class="nm" style="font-weight:800">${OS?d.en:d.d}</div><div class="lim" style="font-size:12px;color:var(--e4)">${T(`1인 최대 ${d.max}매`+(d.had?` · 이미 신청 ${d.had}매`:''),`Max ${d.max}`+(d.had?` · requested ${d.had}`:''))}</div></div>
+      ${stepper(TK,k,max,'tkStep')}<div class="sum" style="text-align:right;font-weight:800">${money(TK[k]*(OS?6.5:TKP))}</div></div>`}).join('');
+  calc();
+}
+function qStep(k,d){Q[k]=Math.max(0,Q[k]+d);renderForm()}
+function bcStep(k,d){BC[k]=Math.max(0,BC[k]+d);renderForm()}
+function tkStep(k,d){TK[k]=Math.max(0,TK[k]+d);renderForm()}
+function pick(k){if(k==='left'&&BOOTH.corner)return;W[k]=!W[k];renderForm()}
+function toggleBC(){BCON=!BCON;$('bcChk').classList.toggle('on',BCON);$('bcArea').style.display=BCON?'':'none';if(!BCON)BC=BASE.map(()=>0);renderForm()}
+function toggleAgree(){AGREE=!AGREE;$('agChk').classList.toggle('on',AGREE);if(AGREE)$('agErr').classList.remove('show')}
+function cells(){return (W.left&&!BOOTH.corner?BOOTH.wing:0)+(W.back?BOOTH.back:0)+(W.right?BOOTH.wing:0)}
+function calc(){
+  const rows=[];let total=0;
+  ITEMS.forEach((it,k)=>{if(Q[k]){const a=Q[k]*priceOf(it);total+=a;rows.push([(OS?it.en:it.n)+' '+Q[k],a])}});
+  BASE.forEach((b,k)=>{if(BC[k])rows.push([T('기본 제공 '+b.n+' '+BC[k]+' 취소','Cancel basic '+b.en+' '+BC[k]),0,T('환불 없음','No refund')])});
+  const c=cells();$('colorFld').style.display=c?'':'none';
+  if(c){const a=c*(OS?80:PAINT);total+=a;rows.push([T(`페인트 ${c}칸`,`Paint ${c} panels`)+($('color').value?' · '+$('color').value:''),a])}
+  if($('wallReq').value.trim())rows.push([T('벽체 추가·제거 요청','Wall change request'),0,T('무료','Free')]);
+  DAYS.forEach((d,k)=>{if(TK[k]){const a=TK[k]*(OS?6.5:TKP);total+=a;rows.push([T('초대권 '+d.d.slice(-2,-1)+' '+TK[k]+'매','Invitations '+d.en.slice(0,3)+' '+TK[k]),a])}});
+  $('sumRows').innerHTML=rows.length?rows.map(r=>`<div class="srow"><span>${r[0]}</span><b>${r[2]||money(r[1])}</b></div>`).join(''):`<div class="note">${T('선택한 항목이 여기에 표시돼요.','Selected items appear here.')}</div>`;
+  $('total').textContent=money(total);
+  $('payBox').innerHTML=OS?'Payment by international wire transfer. Our team will email the bank details and confirm your payment.'
+    : total?'결제 수단: 토스 가상계좌<br>제출하면 내 전용 계좌가 발급되고, 72시간 안에 입금하면 신청이 완료돼요.':'결제할 금액이 없어 계좌를 발급하지 않고 바로 접수돼요.';
+  $('submitBtn').textContent=OS?'Submit':total?won(total)+'원 신청하고 계좌 받기':'접수하기';
+  $('submitBtn').disabled=PER!=='open';
+  window._total=total;window._rows=rows;
+  if(rows.length)$('emptyErr').classList.remove('show');
+}
+function submitForm(){
+  if(!window._rows.length){$('emptyErr').classList.add('show');return}
+  if(cells()&&!$('color').value.trim()){$('colorErr').classList.add('show');$('color').focus();return}
+  $('colorErr').classList.remove('show');
+  if(!AGREE){$('agErr').classList.add('show');return}
+  const no='GIF1-S-000'+(300+SUBS.length);
+  SUBS.unshift({no,at:'방금',st:window._total?'입금 대기':'접수 완료',due:'1월 13일(수) 16:40까지',lines:window._rows.map(r=>[r[0],r[1]]),amt:window._total});
+  renderDone(window._total,no);
+  Q=ITEMS.map(()=>0);BC=BASE.map(()=>0);TK=DAYS.map(()=>0);W={left:false,back:false,right:false};$('wallReq').value='';$('color').value='';AGREE=false;$('agChk').classList.remove('on');
+  renderForm();renderMy();show('va');
+}
+function renderDone(total,no){
+  if(OS){$('doneBox').innerHTML=`<div class="ic">✓</div><h3>Request submitted</h3><p>${no}<br>We will email the wire transfer details to haneul.shop@example.com.<br>Your request is complete once our team confirms the payment.</p><div class="mfoot" style="margin-top:22px"><button class="btn btn-k" onclick="show('mypage')">My requests</button></div>`;return}
+  $('doneBox').innerHTML=total
+    ? `<div class="ic">✓</div><h3>입금 계좌가 발급됐어요</h3><p>${no}<br>아래 계좌로 기한 안에 입금하면 신청이 완료돼요.</p><div class="va">${vaHtml(total,'1월 13일(수) 16:40까지')}</div>
+       <p class="note">같은 내용을 haneul.shop@example.com 으로 보냈어요.<br>기한이 지나면 신청이 자동으로 취소되고, 다시 신청할 수 있어요.</p>
+       <div class="mfoot" style="margin-top:20px"><button class="btn btn-k" onclick="show('mypage')">신청 내역 보기</button></div>`
+    : `<div class="ic">✓</div><h3>신청이 접수됐어요</h3><p>${no}<br>결제할 금액이 없는 신청이라 바로 접수됐어요.<br>벽체 요청은 사무국이 확인한 뒤 메일로 안내해요.</p>
+       <div class="mfoot" style="margin-top:20px"><button class="btn btn-k" onclick="show('mypage')">신청 내역 보기</button></div>`;
+}
+
+/* 문서 표 */
+const COPY=[
+  ['A. 추가 신청 영역 제목','부대시설·벽체·초대권 추가 신청'],
+  ['A. 시작 전 안내','1월 5일 10:00부터 신청할 수 있어요.'],
+  ['A. 종료 후 안내','신청 기간이 끝났어요. 신청 내용을 바꾸려면 사무국 1:1 문의로 연락해 주세요.'],
+  ['A. 내역 없음','아직 추가 신청 내역이 없어요.'],
+  ['B. 상단 설명','기본 제공되는 부대시설 외에 추가로 필요한 품목, 벽체 요청, 초대권을 한 번에 신청할 수 있어요. 제출하면 내 전용 입금 계좌가 발급되고, 기한 안에 입금하면 신청이 완료돼요.'],
+  ['B. 기본 제공 안내','기본 제공 외에 더 필요한 수량만 선택해 주세요. 금액은 VAT 포함이에요.'],
+  ['B. 남은 수량','1인 최대 5 · 이미 신청 1 · 남은 수량 4'],
+  ['B. 기본 제공 취소','기본 제공 부대시설은 취소할 수 있지만 금액은 환불되지 않아요. 행사 현장에서는 취소할 수 없어요.'],
+  ['B. 벽체 요청 안내','요청은 무료이고, 사무국이 반영 가능 여부를 확인한 뒤 메일로 안내해요.'],
+  ['B. 페인트 안내','칠할 면을 눌러 선택하세요. 1칸(1m × 2.4m)당 110,000원 (VAT 포함)'],
+  ['B. 초대권 안내','초대권은 요일별로 나눠 신청해 주세요. 비매품이며 다른 사람에게 판매할 수 없어요. 환불은 개최 전날(3월 11일)까지만 가능해요.'],
+  ['B. 결제 안내','결제 수단: 토스 가상계좌. 제출하면 내 전용 계좌가 발급되고, 72시간 안에 입금하면 신청이 완료돼요.'],
+  ['B. 제출 버튼','264,000원 신청하고 계좌 받기 / 결제 금액 0원이면 접수하기'],
+  ['C. 완료 제목','입금 계좌가 발급됐어요'],
+  ['C. 만료 안내','기한이 지나면 신청이 자동으로 취소되고, 다시 신청할 수 있어요.'],
+  ['D. 전체 취소 확인','아직 입금 전이라 환불할 금액은 없어요. 취소하면 발급된 계좌로는 입금할 수 없어요. 일부만 바꾸려면 취소한 뒤 다시 신청해 주세요.'],
+  ['D. 예금주 안내','예금주가 참가자 성함과 다르면 환불이 어려울 수 있어요.'],
+  ['D. 환불 예정일','환불 예정일: 1월 28일(목) · 환불은 매달 둘째·넷째 주 목요일에 처리돼요.'],
+];
+const EX=[
+  ['아무 항목도 고르지 않고 제출','요약 아래에 신청할 항목을 하나 이상 선택해 주세요. 문구를 띄우고 제출하지 않음.'],
+  ['페인트 면을 골랐는데 컬러 코드가 비어 있음','컬러 코드 칸 아래 오류 문구를 띄우고 그 칸으로 이동함.'],
+  ['취소·환불 기준에 동의하지 않음','동의 체크박스 아래 오류 문구를 띄움.'],
+  ['남은 수량이 0인 품목','품목을 흐리게 표시하고 수량을 늘릴 수 없게 함.'],
+  ['다른 기기에서 먼저 신청해 남은 수량이 줄어듦','제출 시 서버에서 다시 확인하고, 넘치면 남은 수량이 바뀌었어요. 다시 확인해 주세요. 문구를 띄우고 화면 수량을 새로 고침.'],
+  ['신청 화면을 연 상태에서 신청 기간이 끝남','제출 시 신청 기간이 끝났어요. 문구를 띄우고 마이페이지로 보냄.'],
+  ['결제 금액이 0원','계좌를 발급하지 않고 접수 완료 화면을 보여줌.'],
+  ['입금 기한 만료','신청 건 라벨이 입금 기한 만료로 바뀌고, 수량이 다시 남은 수량에 더해짐.'],
+  ['입금 대기 신청이 있는데 또 신청','새 신청으로 따로 받고 가상계좌도 따로 발급함. 이전 신청의 입금 대기 수량은 남은 수량 계산에 포함함.'],
+  ['코너부스','없는 날개벽 면을 빗금 처리하고 선택할 수 없게 함.'],
+  ['페인트 신청 불가 부스 타입','4-2 영역 대신 이 부스는 페인트칠을 신청할 수 없어요. 문구를 보여줌.'],
+  ['해외 참가자','영문 화면, USD 금액, 가상계좌 대신 해외 송금 안내를 보여주고 국내 전화선 품목은 숨김.'],
+  ['기본 제공 취소를 되돌리고 싶음','신청 기간 안이면 신청 건 카드에서 취소 철회를 누를 수 있게 함. 금액은 생기지 않음.'],
+];
+$('copyRows').innerHTML=COPY.map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="copy">${r[1]}</span></td></tr>`).join('');
+$('exRows').innerHTML=EX.map((r,i)=>`<tr><td>${i+1}</td><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+
+applyLang();renderForm();renderMy();
+</script>
+</body>
+</html>
